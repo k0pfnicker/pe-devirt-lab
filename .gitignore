@@ -1,0 +1,25 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary / scratch outputs
+_work_*/
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional: Uncomment if you do not want to publish VMProtect-protected demo outputs
+# dist/
+# dist_win/
