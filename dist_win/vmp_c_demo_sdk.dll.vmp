@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document>
+	<Protection InputFileName="/home/sule/.gemini/antigravity/scratch/vmp_c_demo/vmp_c_demo_sdk.dll" OutputFileName="/home/sule/.gemini/antigravity/scratch/vmp_c_demo/dist_win/vmp_c_demo_sdk_protected.dll" Options="332544" CheckKernelDebugger="false" CompressionMode="1" VMCodeSectionName=".vmp" VMExecutorCount="1" LicenseDataFileName="" WaterMarkName="" RunParameters="">
+	</Protection>
+	<DLLBox/>
+	<Script IncludedInCompilation="true"></Script>
+</Document>
