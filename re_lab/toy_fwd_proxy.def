@@ -1,0 +1,5 @@
+LIBRARY toy_fwd_proxy.dll
+EXPORTS
+    fwd_hash_u32 = toy_fwd_provider.prov_hash_u32
+    fwd_mix_u64 = toy_fwd_provider.prov_mix_u64
+    proxy_lazy_hash_u32
