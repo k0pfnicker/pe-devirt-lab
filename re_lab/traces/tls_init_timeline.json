@@ -1,0 +1,194 @@
+{
+  "schema": "re_lab.tls_init_timeline.v1",
+  "dll": "toy_tls_demo.dll",
+  "loaded_base": "0x200000000",
+  "relocs_applied": 26,
+  "null_page_mapped": false,
+  "gs_tls_base": "0x7fff00300000",
+  "tls_directory": {
+    "image_base_disk": "0x180000000",
+    "entry_point_rva": "0x11f0",
+    "tls_dir_rva": "0x4080",
+    "tls_dir_size": 40,
+    "tls_dir_va": "0x200004080",
+    "start_of_raw_data_va": "0x20000b000",
+    "end_of_raw_data_va": "0x20000b010",
+    "raw_data_len": 16,
+    "address_of_index_va": "0x2000080cc",
+    "address_of_index_rva": "0x80cc",
+    "address_of_callbacks_va": "0x2000045f0",
+    "address_of_callbacks_rva": "0x45f0",
+    "size_of_zero_fill": 0,
+    "characteristics": "0x0",
+    "callbacks": [
+      {
+        "index": 0,
+        "slot_va": "0x2000045f0",
+        "slot_rva": "0x45f0",
+        "callback_va": "0x200001479",
+        "callback_rva": "0x1479",
+        "symbol": "tls_cb_stage1",
+        "origin": "custom"
+      },
+      {
+        "index": 1,
+        "slot_va": "0x2000045f8",
+        "slot_rva": "0x45f8",
+        "callback_va": "0x2000014ba",
+        "callback_rva": "0x14ba",
+        "symbol": "tls_cb_stage2",
+        "origin": "custom"
+      },
+      {
+        "index": 2,
+        "slot_va": "0x200004600",
+        "slot_rva": "0x4600",
+        "callback_va": "0x2000016d0",
+        "callback_rva": "0x16d0",
+        "symbol": "__dyn_tls_init",
+        "origin": "mingw_crt"
+      },
+      {
+        "index": 3,
+        "slot_va": "0x200004608",
+        "slot_rva": "0x4608",
+        "callback_va": "0x2000016b0",
+        "callback_rva": "0x16b0",
+        "symbol": "__dyn_tls_dtor",
+        "origin": "mingw_crt"
+      }
+    ]
+  },
+  "custom_callback_count": 2,
+  "crt_callback_count": 2,
+  "stages": [
+    {
+      "stage": "tls_callback_0",
+      "kind": "tls_callback",
+      "origin": "custom",
+      "symbol": "tls_cb_stage1",
+      "va": "0x200001479",
+      "rva": "0x1479",
+      "reason": "DLL_PROCESS_ATTACH (1)",
+      "x64_steps": 24,
+      "callee_saved_ok": true,
+      "crt_calls": [],
+      "bss_mutated_byte_count": 3,
+      "bss_mutated_rvas_sample": [
+        "0x8080",
+        "0x8088",
+        "0x8090"
+      ],
+      "state": {
+        "thread_tls_val": "0x10",
+        "g_tls_log": "1",
+        "g_tls_count": 1,
+        "g_dllmain_flag": 0,
+        "g_tls_val_snapshot": "0x10"
+      }
+    },
+    {
+      "stage": "tls_callback_1",
+      "kind": "tls_callback",
+      "origin": "custom",
+      "symbol": "tls_cb_stage2",
+      "va": "0x2000014ba",
+      "rva": "0x14ba",
+      "reason": "DLL_PROCESS_ATTACH (1)",
+      "x64_steps": 26,
+      "callee_saved_ok": true,
+      "crt_calls": [],
+      "bss_mutated_byte_count": 3,
+      "bss_mutated_rvas_sample": [
+        "0x8080",
+        "0x8088",
+        "0x8091"
+      ],
+      "state": {
+        "thread_tls_val": "0x32",
+        "g_tls_log": "12",
+        "g_tls_count": 2,
+        "g_dllmain_flag": 0,
+        "g_tls_val_snapshot": "0x32"
+      }
+    },
+    {
+      "stage": "tls_callback_2",
+      "kind": "tls_callback",
+      "origin": "mingw_crt",
+      "symbol": "__dyn_tls_init",
+      "va": "0x2000016d0",
+      "rva": "0x16d0",
+      "reason": "DLL_PROCESS_ATTACH (1)",
+      "x64_steps": 30,
+      "callee_saved_ok": true,
+      "crt_calls": [
+        "KERNEL32.dll!InitializeCriticalSection"
+      ],
+      "bss_mutated_byte_count": 1,
+      "bss_mutated_rvas_sample": [
+        "0x8108"
+      ],
+      "state": {
+        "thread_tls_val": "0x32",
+        "g_tls_log": "12",
+        "g_tls_count": 2,
+        "g_dllmain_flag": 0,
+        "g_tls_val_snapshot": "0x32"
+      }
+    },
+    {
+      "stage": "tls_callback_3",
+      "kind": "tls_callback",
+      "origin": "mingw_crt",
+      "symbol": "__dyn_tls_dtor",
+      "va": "0x2000016b0",
+      "rva": "0x16b0",
+      "reason": "DLL_PROCESS_ATTACH (1)",
+      "x64_steps": 5,
+      "callee_saved_ok": true,
+      "crt_calls": [],
+      "bss_mutated_byte_count": 0,
+      "bss_mutated_rvas_sample": [],
+      "state": {
+        "thread_tls_val": "0x32",
+        "g_tls_log": "12",
+        "g_tls_count": 2,
+        "g_dllmain_flag": 0,
+        "g_tls_val_snapshot": "0x32"
+      }
+    },
+    {
+      "stage": "dllmain",
+      "kind": "dllmain",
+      "origin": "custom",
+      "symbol": "DllMain",
+      "va": "0x2000014fc",
+      "rva": "0x14fc",
+      "reason": "DLL_PROCESS_ATTACH (1)",
+      "ret": "0x1",
+      "x64_steps": 28,
+      "callee_saved_ok": true,
+      "crt_calls": [],
+      "bss_mutated_byte_count": 4,
+      "bss_mutated_rvas_sample": [
+        "0x8080",
+        "0x8084",
+        "0x8088",
+        "0x8092"
+      ],
+      "state": {
+        "thread_tls_val": "0x37",
+        "g_tls_log": "12M",
+        "g_tls_count": 3,
+        "g_dllmain_flag": 1,
+        "g_tls_val_snapshot": "0x37"
+      }
+    }
+  ],
+  "final_tls_count": 3,
+  "final_tls_log_len": 3,
+  "final_tls_log": "12M",
+  "total_x64_steps": 164,
+  "callee_saved_ok": true
+}

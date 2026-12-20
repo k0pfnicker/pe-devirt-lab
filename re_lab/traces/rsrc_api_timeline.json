@@ -1,0 +1,226 @@
+{
+  "schema": "re_lab.rsrc_api_timeline.v1",
+  "dll": "toy_rsrc_demo.dll",
+  "loaded_base": "0x200000000",
+  "entry_point_rva": "0x11f0",
+  "g_hinst_va": "0x200008080",
+  "relocs_applied": 24,
+  "null_page_mapped": false,
+  "rsrc": {
+    "rsrc_rva": "0xc000",
+    "rsrc_size": 1400,
+    "named_entry_count": 1,
+    "leaf_count": 4,
+    "leaves": [
+      {
+        "type_key": 10,
+        "type_name": "RT_RCDATA",
+        "name_key": "LABINFO",
+        "name_is_string": true,
+        "lang_id": 1033,
+        "data_rva": 49448,
+        "data_rva_hex": "0xc128",
+        "size": 16,
+        "code_page": 0,
+        "reserved": 0,
+        "entropy": 3.1556,
+        "raw_hex_preview": "52452d4c41422d4e414d452d4e4f4445"
+      },
+      {
+        "type_key": 10,
+        "type_name": "RT_RCDATA",
+        "name_key": 101,
+        "name_is_string": false,
+        "lang_id": 1033,
+        "data_rva": 49464,
+        "data_rva_hex": "0xc138",
+        "size": 34,
+        "code_page": 0,
+        "reserved": 0,
+        "entropy": 4.0064,
+        "raw_hex_preview": "7471704b53525a580a064b4152450a06"
+      },
+      {
+        "type_key": 16,
+        "type_name": "RT_VERSION",
+        "name_key": 1,
+        "name_is_string": false,
+        "lang_id": 1033,
+        "data_rva": 49504,
+        "data_rva_hex": "0xc160",
+        "size": 724,
+        "code_page": 0,
+        "reserved": 0,
+        "entropy": 3.3739,
+        "raw_hex_preview": "d40234000000560053005f0056004500",
+        "decoded_version_info": {
+          "fixed_file_info": {
+            "signature": "0xfeef04bd",
+            "struct_version": "1.0",
+            "file_version": "1.9.0.0",
+            "product_version": "1.9.0.0"
+          },
+          "string_file_info": {
+            "CompanyName": "RE-Lab",
+            "FileDescription": "Harmless PE64 .rsrc parser & API emulation fixture",
+            "FileVersion": "1.9.0.0",
+            "InternalName": "toy_rsrc_demo",
+            "OriginalFilename": "toy_rsrc_demo.dll",
+            "ProductName": "RE-Lab Resource Demo",
+            "ProductVersion": "1.9.0.0"
+          }
+        }
+      },
+      {
+        "type_key": 24,
+        "type_name": "RT_MANIFEST",
+        "name_key": 2,
+        "name_is_string": false,
+        "lang_id": 1033,
+        "data_rva": 50232,
+        "data_rva_hex": "0xc438",
+        "size": 315,
+        "code_page": 0,
+        "reserved": 0,
+        "entropy": 5.1111,
+        "raw_hex_preview": "3c3f786d6c2076657273696f6e3d2231",
+        "decoded_manifest": {
+          "length": 315,
+          "assembly_identity": {
+            "version": "1.9.0.0",
+            "processorArchitecture": "amd64",
+            "name": "RELab.ToyRsrcDemo",
+            "type": "win32"
+          },
+          "xml_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n  <assemblyIdentity version=\"1.9.0.0\" processorArchitecture=\"amd64\" name=\"RELab.ToyRsrcDemo\" type=\"win32\"/>\r"
+        }
+      }
+    ]
+  },
+  "calls": {
+    "rsrc_get_size_101": {
+      "entry_va": "0x200001460",
+      "exit_va": "0x7fff00010000",
+      "ret_u32": 34,
+      "ret_hex": "0x00000022",
+      "x64_steps": 13,
+      "callee_saved_ok": true,
+      "api_timeline": [
+        {
+          "seq": 1,
+          "step": 4,
+          "api": "FindResourceA",
+          "args": {
+            "hModule": "0x200000000",
+            "lpName": 101,
+            "lpType": 10
+          },
+          "ret": "0x7fff00400010"
+        },
+        {
+          "seq": 2,
+          "step": 10,
+          "api": "SizeofResource",
+          "args": {
+            "hModule": "0x200000000",
+            "hResInfo": "0x7fff00400010"
+          },
+          "ret": "0x22"
+        }
+      ]
+    },
+    "rsrc_read_and_hash_101": {
+      "entry_va": "0x200001499",
+      "exit_va": "0x7fff00010000",
+      "ret_u32": 2903655348,
+      "ret_hex": "0xad1243b4",
+      "x64_steps": 310,
+      "callee_saved_ok": true,
+      "api_timeline": [
+        {
+          "seq": 3,
+          "step": 6,
+          "api": "FindResourceA",
+          "args": {
+            "hModule": "0x200000000",
+            "lpName": 101,
+            "lpType": 10
+          },
+          "ret": "0x7fff00400010"
+        },
+        {
+          "seq": 4,
+          "step": 12,
+          "api": "SizeofResource",
+          "args": {
+            "hModule": "0x200000000",
+            "hResInfo": "0x7fff00400010"
+          },
+          "ret": "0x22"
+        },
+        {
+          "seq": 5,
+          "step": 18,
+          "api": "LoadResource",
+          "args": {
+            "hModule": "0x200000000",
+            "hResInfo": "0x7fff00400010"
+          },
+          "ret": "0x20000c138"
+        },
+        {
+          "seq": 6,
+          "step": 22,
+          "api": "LockResource",
+          "args": {
+            "hResData": "0x20000c138"
+          },
+          "ret": "0x20000c138"
+        }
+      ]
+    },
+    "rsrc_get_size_999_missing": {
+      "entry_va": "0x200001460",
+      "exit_va": "0x7fff00010000",
+      "ret_u32": 0,
+      "ret_hex": "0x00000000",
+      "x64_steps": 11,
+      "callee_saved_ok": true,
+      "api_timeline": [
+        {
+          "seq": 7,
+          "step": 4,
+          "api": "FindResourceA",
+          "args": {
+            "hModule": "0x200000000",
+            "lpName": 999,
+            "lpType": 10
+          },
+          "ret": "0x0"
+        }
+      ]
+    },
+    "rsrc_read_and_hash_999_missing": {
+      "entry_va": "0x200001499",
+      "exit_va": "0x7fff00010000",
+      "ret_u32": 0,
+      "ret_hex": "0x00000000",
+      "x64_steps": 16,
+      "callee_saved_ok": true,
+      "api_timeline": [
+        {
+          "seq": 8,
+          "step": 6,
+          "api": "FindResourceA",
+          "args": {
+            "hModule": "0x200000000",
+            "lpName": 999,
+            "lpType": 10
+          },
+          "ret": "0x0"
+        }
+      ]
+    }
+  },
+  "callee_saved_ok": true
+}

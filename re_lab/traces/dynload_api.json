@@ -1,0 +1,310 @@
+{
+  "schema": "re_lab.dynload_api_profiles.v1",
+  "dll": "toy_dynload_demo.dll",
+  "loaded_base": "0x200000000",
+  "profiles": {
+    "default": {
+      "schema": "re_lab.dynload_api_trace.v1",
+      "dll": "toy_dynload_demo.dll",
+      "profile": "default",
+      "hardware": {
+        "computer_name": "DEMO-WIN64",
+        "cpu_count": 8,
+        "page_size": 4096,
+        "volume_serial": 2864434397
+      },
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "static_iat_range": "0x7fff00000000..0x7fff00001000",
+      "dyn_trap_range": "0x7fff00100000..0x7fff00101000",
+      "static_kernel32_imports": [
+        "KERNEL32.dll!DeleteCriticalSection",
+        "KERNEL32.dll!EnterCriticalSection",
+        "KERNEL32.dll!FreeLibrary",
+        "KERNEL32.dll!GetLastError",
+        "KERNEL32.dll!GetModuleHandleA",
+        "KERNEL32.dll!GetProcAddress",
+        "KERNEL32.dll!InitializeCriticalSection",
+        "KERNEL32.dll!LeaveCriticalSection",
+        "KERNEL32.dll!LoadLibraryA",
+        "KERNEL32.dll!Sleep",
+        "KERNEL32.dll!TlsGetValue",
+        "KERNEL32.dll!VirtualProtect",
+        "KERNEL32.dll!VirtualQuery"
+      ],
+      "entry_va": "0x200001460",
+      "exit_va": "0x7fff00010000",
+      "digest_u32": 1079401476,
+      "digest_hex": "0x40565c04",
+      "x64_steps": 151,
+      "callee_saved_ok": true,
+      "dyn_resolve_count": 3,
+      "dyn_api_call_count": 3,
+      "timeline_len": 7,
+      "timeline": [
+        {
+          "seq": 1,
+          "step": 6,
+          "kind": "static_iat",
+          "call_site_va": "0x200001472",
+          "dll": "KERNEL32.dll",
+          "symbol": "LoadLibraryA",
+          "args": {
+            "lpLibFileName": "'KERNEL32.dll'"
+          },
+          "ret": "0x7fff00200000"
+        },
+        {
+          "seq": 2,
+          "step": 14,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x20000149a",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "trap_va": "0x7fff00100000",
+          "status": "resolved"
+        },
+        {
+          "seq": 3,
+          "step": 18,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x2000014a9",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "trap_va": "0x7fff00100010",
+          "status": "resolved"
+        },
+        {
+          "seq": 4,
+          "step": 22,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x2000014b8",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "trap_va": "0x7fff00100020",
+          "status": "resolved"
+        },
+        {
+          "seq": 5,
+          "step": 44,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x20000153a",
+          "trap_va": "0x7fff00100000",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000fff70",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'DEMO-WIN64'",
+            "len": 10
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 6,
+          "step": 120,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x20000158c",
+          "trap_va": "0x7fff00100010",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000fff70"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 8,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 7,
+          "step": 135,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x2000015db",
+          "trap_va": "0x7fff00100020",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000fff70"
+          },
+          "outputs": {
+            "serial": "0xaabbccdd"
+          },
+          "ret": "0x1"
+        }
+      ]
+    },
+    "alt-host": {
+      "schema": "re_lab.dynload_api_trace.v1",
+      "dll": "toy_dynload_demo.dll",
+      "profile": "alt-host",
+      "hardware": {
+        "computer_name": "LAB-NODE-99",
+        "cpu_count": 16,
+        "page_size": 4096,
+        "volume_serial": 305459030
+      },
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "static_iat_range": "0x7fff00000000..0x7fff00001000",
+      "dyn_trap_range": "0x7fff00100000..0x7fff00101000",
+      "static_kernel32_imports": [
+        "KERNEL32.dll!DeleteCriticalSection",
+        "KERNEL32.dll!EnterCriticalSection",
+        "KERNEL32.dll!FreeLibrary",
+        "KERNEL32.dll!GetLastError",
+        "KERNEL32.dll!GetModuleHandleA",
+        "KERNEL32.dll!GetProcAddress",
+        "KERNEL32.dll!InitializeCriticalSection",
+        "KERNEL32.dll!LeaveCriticalSection",
+        "KERNEL32.dll!LoadLibraryA",
+        "KERNEL32.dll!Sleep",
+        "KERNEL32.dll!TlsGetValue",
+        "KERNEL32.dll!VirtualProtect",
+        "KERNEL32.dll!VirtualQuery"
+      ],
+      "entry_va": "0x200001460",
+      "exit_va": "0x7fff00010000",
+      "digest_u32": 2232330,
+      "digest_hex": "0x0022100a",
+      "x64_steps": 157,
+      "callee_saved_ok": true,
+      "dyn_resolve_count": 3,
+      "dyn_api_call_count": 3,
+      "timeline_len": 7,
+      "timeline": [
+        {
+          "seq": 1,
+          "step": 6,
+          "kind": "static_iat",
+          "call_site_va": "0x200001472",
+          "dll": "KERNEL32.dll",
+          "symbol": "LoadLibraryA",
+          "args": {
+            "lpLibFileName": "'KERNEL32.dll'"
+          },
+          "ret": "0x7fff00200000"
+        },
+        {
+          "seq": 2,
+          "step": 14,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x20000149a",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "trap_va": "0x7fff00100000",
+          "status": "resolved"
+        },
+        {
+          "seq": 3,
+          "step": 18,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x2000014a9",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "trap_va": "0x7fff00100010",
+          "status": "resolved"
+        },
+        {
+          "seq": 4,
+          "step": 22,
+          "kind": "dyn_resolve",
+          "call_site_va": "0x2000014b8",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "trap_va": "0x7fff00100020",
+          "status": "resolved"
+        },
+        {
+          "seq": 5,
+          "step": 44,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x20000153a",
+          "trap_va": "0x7fff00100000",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000fff70",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'LAB-NODE-99'",
+            "len": 11
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 6,
+          "step": 126,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x20000158c",
+          "trap_va": "0x7fff00100010",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000fff70"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 16,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 7,
+          "step": 141,
+          "kind": "dyn_api_call",
+          "call_site_va": "0x2000015db",
+          "trap_va": "0x7fff00100020",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000fff70"
+          },
+          "outputs": {
+            "serial": "0x1234ef56"
+          },
+          "ret": "0x1"
+        }
+      ]
+    }
+  },
+  "missing_export_probe": {
+    "export_name": "DoesNotExistAPI",
+    "resolved_va": "0x0",
+    "resolved_ok": false,
+    "x64_steps": 16,
+    "callee_saved_ok": true,
+    "timeline": [
+      {
+        "seq": 1,
+        "step": 6,
+        "kind": "static_iat",
+        "call_site_va": "0x200001630",
+        "dll": "KERNEL32.dll",
+        "symbol": "GetModuleHandleA",
+        "args": {
+          "lpModuleName": "'KERNEL32.dll'"
+        },
+        "ret": "0x7fff00200000"
+      },
+      {
+        "seq": 2,
+        "step": 11,
+        "kind": "dyn_resolve",
+        "call_site_va": "0x200001641",
+        "dll": "KERNEL32.dll",
+        "symbol": "DoesNotExistAPI",
+        "trap_va": "0x0",
+        "status": "not_found"
+      }
+    ]
+  }
+}

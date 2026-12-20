@@ -1,0 +1,18 @@
+# re_lab Win32 impure API call trace (vmp_c_demo_sdk.dll @ 0x200000000, 24 DIR64)
+# registry_enabled=True null_page_mapped=False extra_rounds=4
+# fn01: cached_hwid_raw='00112233-4455-6677-8899-aabbccddeeff' cached_hwid_hash=0x0c83ca885557f750 steps=462
+# fn03: total=549755813888 free=274877906944 serial=0xaabbccdd derived_tag=0x53240825d1efe78d steps=58
+# fn08: scrambled_host='1E1DA897C470BC3BA1B223FE284B16B1' steps=380
+# fn10: token=0x09cac9c9b38f1607 checksum=0x6f96e9f8 flags=0x07 popcount=30 steps=367
+# total_api_calls=11
+[01] fn01_fetch_and_store_hwid @ 0x2000014b1 -> ADVAPI32.dll!RegOpenKeyExA(hKey=0xffffffff80000002 (HKLM), subkey='SOFTWARE\\Microsoft\\Cryptography', samDesired=0x20019, phkResult=0x70000fff58) => 0x0 | out: hKeyOut=0x1000
+[02] fn01_fetch_and_store_hwid @ 0x2000014fe -> ADVAPI32.dll!RegQueryValueExA(hKey=0x1000, valueName='MachineGuid', lpData=0x200009080, cbIn=127) => 0x0 | out: data='00112233-4455-6677-8899-aabbccddeeff', cbOut=37
+[03] fn01_fetch_and_store_hwid @ 0x20000150a -> ADVAPI32.dll!RegCloseKey(hKey=0x1000) => 0x0
+[04] fn01_fetch_and_store_hwid @ 0x200003350 -> api-ms-win-crt-string-l1-1-0.dll!strlen(str='00112233-4455-6677-8899-aabbccddeeff') => 0x24 | out: len=36
+[05] fn01_fetch_and_store_hwid @ 0x200003350 -> api-ms-win-crt-string-l1-1-0.dll!strlen(str='00112233-4455-6677-8899-aabbccddeeff') => 0x24 | out: len=36
+[06] fn03_fetch_disk_into_struct @ 0x200001a7a -> KERNEL32.dll!GetDiskFreeSpaceExA(root='C:\\', lpAvail=0x70000fffa8, lpTotal=0x70000fffb0, lpTotalFree=0x70000fffb8) => 0x1 | out: total_bytes=549755813888, free_avail=274877906944
+[07] fn03_fetch_disk_into_struct @ 0x200001ad7 -> KERNEL32.dll!GetVolumeInformationA(root='C:\\', lpSerial=0x70000fffa4) => 0x1 | out: serial=0xaabbccdd
+[08] fn08_fetch_and_scramble_hostinfo @ 0x200001fe8 -> KERNEL32.dll!GetComputerNameA(lpBuffer=0x70000fff80, nSizeIn=63) => 0x1 | out: name='DEMO-WIN64', len=10
+[09] fn08_fetch_and_scramble_hostinfo @ 0x200002007 -> KERNEL32.dll!GetNativeSystemInfo(lpSystemInfo=0x70000ffd50) => 0x0 | out: wProcessorArchitecture=9 (AMD64)
+[10] fn08_fetch_and_scramble_hostinfo @ 0x200003370 -> api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf(options=0x26, buf=0x70000ffd80, cap=320, fmt='%s|%s|%s') => 0x19 | out: rendered='DEMO-WIN64|Windows|x86_64'
+[11] fn08_fetch_and_scramble_hostinfo @ 0x200003350 -> api-ms-win-crt-string-l1-1-0.dll!strlen(str='DEMO-WIN64|Windows|x86_64') => 0x19 | out: len=25

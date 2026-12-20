@@ -1,0 +1,435 @@
+{
+  "schema": "re_lab.hybrid_vm_api_profiles.v1",
+  "dll": "toy_vm_with_api_demo.dll",
+  "loaded_base": "0x200000000",
+  "profiles": {
+    "default": {
+      "schema": "re_lab.hybrid_vm_api_trace.v1",
+      "dll": "toy_vm_with_api_demo.dll",
+      "profile": "default",
+      "hardware": {
+        "computer_name": "DEMO-WIN64",
+        "cpu_count": 8,
+        "page_size": 4096,
+        "volume_serial": 2864434397
+      },
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "entry_va": "0x2000017b0",
+      "exit_va": "0x7fff00010000",
+      "digest_hex": "0x40565c04",
+      "digest_u32": 1079401476,
+      "x64_steps": 516,
+      "vm_ops": 14,
+      "api_calls": 3,
+      "callee_saved_ok": true,
+      "timeline_len": 17,
+      "timeline": [
+        {
+          "seq": 1,
+          "kind": "vm_dispatch",
+          "step": 43,
+          "va": "0x200001597",
+          "vip": "0x0000",
+          "sp": 0,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 2,
+          "kind": "vm_dispatch",
+          "step": 75,
+          "va": "0x200001597",
+          "vip": "0x0005",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 3,
+          "kind": "win32_api",
+          "step": 101,
+          "call_va": "0x20000168b",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000ffea0",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'DEMO-WIN64'",
+            "len": 10
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 4,
+          "kind": "vm_dispatch",
+          "step": 188,
+          "va": "0x200001597",
+          "vip": "0x0007",
+          "sp": 2,
+          "opcode": "0x12",
+          "opcode_name": "OP_XOR"
+        },
+        {
+          "seq": 5,
+          "kind": "vm_dispatch",
+          "step": 211,
+          "va": "0x200001597",
+          "vip": "0x0008",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 6,
+          "kind": "vm_dispatch",
+          "step": 243,
+          "va": "0x200001597",
+          "vip": "0x000d",
+          "sp": 2,
+          "opcode": "0x16",
+          "opcode_name": "OP_ROTL32"
+        },
+        {
+          "seq": 7,
+          "kind": "vm_dispatch",
+          "step": 266,
+          "va": "0x200001597",
+          "vip": "0x000e",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 8,
+          "kind": "win32_api",
+          "step": 280,
+          "call_va": "0x2000016f2",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffea0"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 8,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 9,
+          "kind": "vm_dispatch",
+          "step": 297,
+          "va": "0x200001597",
+          "vip": "0x0010",
+          "sp": 2,
+          "opcode": "0x10",
+          "opcode_name": "OP_ADD"
+        },
+        {
+          "seq": 10,
+          "kind": "vm_dispatch",
+          "step": 319,
+          "va": "0x200001597",
+          "vip": "0x0011",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 11,
+          "kind": "vm_dispatch",
+          "step": 351,
+          "va": "0x200001597",
+          "vip": "0x0016",
+          "sp": 2,
+          "opcode": "0x16",
+          "opcode_name": "OP_ROTL32"
+        },
+        {
+          "seq": 12,
+          "kind": "vm_dispatch",
+          "step": 374,
+          "va": "0x200001597",
+          "vip": "0x0017",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 13,
+          "kind": "win32_api",
+          "step": 396,
+          "call_va": "0x200001757",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000ffea0"
+          },
+          "outputs": {
+            "serial": "0xaabbccdd"
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 14,
+          "kind": "vm_dispatch",
+          "step": 414,
+          "va": "0x200001597",
+          "vip": "0x0019",
+          "sp": 2,
+          "opcode": "0x12",
+          "opcode_name": "OP_XOR"
+        },
+        {
+          "seq": 15,
+          "kind": "vm_dispatch",
+          "step": 437,
+          "va": "0x200001597",
+          "vip": "0x001a",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 16,
+          "kind": "vm_dispatch",
+          "step": 469,
+          "va": "0x200001597",
+          "vip": "0x001f",
+          "sp": 2,
+          "opcode": "0x10",
+          "opcode_name": "OP_ADD"
+        },
+        {
+          "seq": 17,
+          "kind": "vm_dispatch",
+          "step": 491,
+          "va": "0x200001597",
+          "vip": "0x0020",
+          "sp": 1,
+          "opcode": "0x23",
+          "opcode_name": "OP_RET"
+        }
+      ]
+    },
+    "alt-host": {
+      "schema": "re_lab.hybrid_vm_api_trace.v1",
+      "dll": "toy_vm_with_api_demo.dll",
+      "profile": "alt-host",
+      "hardware": {
+        "computer_name": "LAB-NODE-99",
+        "cpu_count": 16,
+        "page_size": 4096,
+        "volume_serial": 305459030
+      },
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "entry_va": "0x2000017b0",
+      "exit_va": "0x7fff00010000",
+      "digest_hex": "0x0022100a",
+      "digest_u32": 2232330,
+      "x64_steps": 522,
+      "vm_ops": 14,
+      "api_calls": 3,
+      "callee_saved_ok": true,
+      "timeline_len": 17,
+      "timeline": [
+        {
+          "seq": 1,
+          "kind": "vm_dispatch",
+          "step": 43,
+          "va": "0x200001597",
+          "vip": "0x0000",
+          "sp": 0,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 2,
+          "kind": "vm_dispatch",
+          "step": 75,
+          "va": "0x200001597",
+          "vip": "0x0005",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 3,
+          "kind": "win32_api",
+          "step": 101,
+          "call_va": "0x20000168b",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000ffea0",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'LAB-NODE-99'",
+            "len": 11
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 4,
+          "kind": "vm_dispatch",
+          "step": 194,
+          "va": "0x200001597",
+          "vip": "0x0007",
+          "sp": 2,
+          "opcode": "0x12",
+          "opcode_name": "OP_XOR"
+        },
+        {
+          "seq": 5,
+          "kind": "vm_dispatch",
+          "step": 217,
+          "va": "0x200001597",
+          "vip": "0x0008",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 6,
+          "kind": "vm_dispatch",
+          "step": 249,
+          "va": "0x200001597",
+          "vip": "0x000d",
+          "sp": 2,
+          "opcode": "0x16",
+          "opcode_name": "OP_ROTL32"
+        },
+        {
+          "seq": 7,
+          "kind": "vm_dispatch",
+          "step": 272,
+          "va": "0x200001597",
+          "vip": "0x000e",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 8,
+          "kind": "win32_api",
+          "step": 286,
+          "call_va": "0x2000016f2",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffea0"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 16,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 9,
+          "kind": "vm_dispatch",
+          "step": 303,
+          "va": "0x200001597",
+          "vip": "0x0010",
+          "sp": 2,
+          "opcode": "0x10",
+          "opcode_name": "OP_ADD"
+        },
+        {
+          "seq": 10,
+          "kind": "vm_dispatch",
+          "step": 325,
+          "va": "0x200001597",
+          "vip": "0x0011",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 11,
+          "kind": "vm_dispatch",
+          "step": 357,
+          "va": "0x200001597",
+          "vip": "0x0016",
+          "sp": 2,
+          "opcode": "0x16",
+          "opcode_name": "OP_ROTL32"
+        },
+        {
+          "seq": 12,
+          "kind": "vm_dispatch",
+          "step": 380,
+          "va": "0x200001597",
+          "vip": "0x0017",
+          "sp": 1,
+          "opcode": "0x30",
+          "opcode_name": "OP_CALL_API"
+        },
+        {
+          "seq": 13,
+          "kind": "win32_api",
+          "step": 402,
+          "call_va": "0x200001757",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000ffea0"
+          },
+          "outputs": {
+            "serial": "0x1234ef56"
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 14,
+          "kind": "vm_dispatch",
+          "step": 420,
+          "va": "0x200001597",
+          "vip": "0x0019",
+          "sp": 2,
+          "opcode": "0x12",
+          "opcode_name": "OP_XOR"
+        },
+        {
+          "seq": 15,
+          "kind": "vm_dispatch",
+          "step": 443,
+          "va": "0x200001597",
+          "vip": "0x001a",
+          "sp": 1,
+          "opcode": "0x01",
+          "opcode_name": "OP_PUSH"
+        },
+        {
+          "seq": 16,
+          "kind": "vm_dispatch",
+          "step": 475,
+          "va": "0x200001597",
+          "vip": "0x001f",
+          "sp": 2,
+          "opcode": "0x10",
+          "opcode_name": "OP_ADD"
+        },
+        {
+          "seq": 17,
+          "kind": "vm_dispatch",
+          "step": 497,
+          "va": "0x200001597",
+          "vip": "0x0020",
+          "sp": 1,
+          "opcode": "0x23",
+          "opcode_name": "OP_RET"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "re_lab.multi_dll_forward_trace.v1",
+  "proxy": {
+    "dll": "toy_fwd_proxy.dll",
+    "loaded_base": "0x200000000",
+    "relocs_applied": 27,
+    "export_dir_rva": "0x9000",
+    "export_dir_size": 194,
+    "delay_imports": [
+      {
+        "delay_dir_rva": "0x4620",
+        "delay_dir_size": 32,
+        "gr_attrs": 1,
+        "dll_name": "toy_fwd_provider.dll",
+        "rva_hmod": "0x3020",
+        "va_hmod": "0x200003020",
+        "rva_iat": "0xb000",
+        "va_iat": "0x20000b000",
+        "rva_int": "0x4660",
+        "thunks": [
+          {
+            "index": 0,
+            "by_ordinal": false,
+            "name": "prov_hash_u32",
+            "iat_slot_va": "0x20000b000"
+          }
+        ]
+      }
+    ]
+  },
+  "provider": {
+    "dll": "toy_fwd_provider.dll",
+    "loaded_base": "0x210000000",
+    "relocs_applied": 24,
+    "mapped_regions": 12,
+    "export_dir_rva": "0x9000",
+    "export_dir_size": 108
+  },
+  "null_page_mapped": false,
+  "forwarders": {
+    "fwd_hash_u32": {
+      "ok": true,
+      "status": "resolved",
+      "is_forwarded": true,
+      "chain": [
+        "toy_fwd_proxy.dll!fwd_hash_u32",
+        "toy_fwd_provider.dll!prov_hash_u32"
+      ],
+      "target_dll": "toy_fwd_provider.dll",
+      "target_ordinal": 1,
+      "target_rva": "0x1450",
+      "va": 8858375248,
+      "va_hex": "0x210001450",
+      "arg": "0x12345678",
+      "result": "0xf5e71c96",
+      "expected": "0xf5e71c96",
+      "x64_steps": 12,
+      "callee_saved_ok": true
+    },
+    "fwd_mix_u64": {
+      "ok": true,
+      "status": "resolved",
+      "is_forwarded": true,
+      "chain": [
+        "toy_fwd_proxy.dll!fwd_mix_u64",
+        "toy_fwd_provider.dll!prov_mix_u64"
+      ],
+      "target_dll": "toy_fwd_provider.dll",
+      "target_ordinal": 2,
+      "target_rva": "0x1472",
+      "va": 8858375282,
+      "va_hex": "0x210001472",
+      "args": [
+        "0x1122334455667788",
+        "0xcafebabedeadbeef"
+      ],
+      "result": "0x0d98b759dd4cf6a0",
+      "expected": "0x0d98b759dd4cf6a0",
+      "x64_steps": 17,
+      "callee_saved_ok": true
+    }
+  },
+  "delay_load": {
+    "wrapper_export": "proxy_lazy_hash_u32",
+    "wrapper_va": "0x200001450",
+    "hmod_slot_va": "0x200003020",
+    "iat_slot_va": "0x20000b000",
+    "hmod_before": "0x0",
+    "iat_before": "0x200001476",
+    "hmod_after_cold": "0x210000000",
+    "iat_after_cold": "0x210001450",
+    "cold_call": {
+      "arg": "0x12345678",
+      "result": "0xafbd46cc",
+      "expected": "0xafbd46cc",
+      "ok": true,
+      "x64_steps": 143,
+      "callee_saved_ok": true,
+      "resolver_events": [
+        {
+          "api": "LoadLibraryA",
+          "dll": "toy_fwd_provider.dll",
+          "ret": "0x210000000"
+        },
+        {
+          "api": "GetProcAddress",
+          "dll": "toy_fwd_provider.dll",
+          "symbol": "prov_hash_u32",
+          "status": "resolved",
+          "ret": "0x210001450",
+          "chain": [
+            "toy_fwd_provider.dll!prov_hash_u32"
+          ]
+        }
+      ]
+    },
+    "warm_call": {
+      "arg": "0xdeadbeef",
+      "result": "0xbc729cd9",
+      "expected": "0xbc729cd9",
+      "ok": true,
+      "x64_steps": 18,
+      "callee_saved_ok": true,
+      "resolver_events": []
+    }
+  },
+  "callee_saved_ok": true
+}

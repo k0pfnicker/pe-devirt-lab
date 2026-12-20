@@ -1,0 +1,220 @@
+{
+  "schema": "re_lab.seh_unwind_trace.v1",
+  "dll": "toy_eh_demo.dll",
+  "loaded_base": "0x200000000",
+  "relocs_applied": 24,
+  "null_page_mapped": false,
+  "pdata_entry_count": 41,
+  "pdata_parse_errors": 0,
+  "ehandler_functions": [
+    {
+      "begin_rva": "0x14c0",
+      "end_rva": "0x14f4",
+      "unwind_rva": "0x7058",
+      "flags": "0x1",
+      "eh_rva": "0x1517",
+      "handler_data_rva": "0x7068"
+    }
+  ],
+  "scenarios": {
+    "normal": {
+      "status": "RETURNED_NORMAL",
+      "entry_va": "0x2000014c0",
+      "exit_va": "0x7fff00010000",
+      "result_u32": 345,
+      "result_hex": "0x00000159",
+      "x64_steps": 44,
+      "callee_saved_ok": true,
+      "exception": null,
+      "unwind_frames": [],
+      "handler": null
+    },
+    "fault_access_violation": {
+      "status": "RECOVERED_BY_SEH",
+      "entry_va": "0x2000014c0",
+      "exit_va": "0x7fff00010000",
+      "result_u32": 836567045,
+      "result_hex": "0x31dd0005",
+      "x64_steps": 62,
+      "callee_saved_ok": true,
+      "exception": {
+        "code": "0xc0000005",
+        "kind": "EXCEPTION_ACCESS_VIOLATION",
+        "fault_rip": "0x200001479",
+        "fault_rva": "0x1479",
+        "detail": "Unmapped READ at 0x0 (4 B)"
+      },
+      "unwind_frames": [
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1450",
+          "end_rva": "0x148e",
+          "unwind_rva": "0x7040",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x200001479",
+          "caller_rip": "0x2000014a7",
+          "caller_rsp": "0x70000fff60",
+          "restored_nonvol": {
+            "r12": "0xcccc3333",
+            "rbp": "0xbbbb2222",
+            "rbx": "0x1111aaaa"
+          }
+        },
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1490",
+          "end_rva": "0x14b2",
+          "unwind_rva": "0x704c",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x2000014a7",
+          "caller_rip": "0x2000014dd",
+          "caller_rsp": "0x70000fffa0",
+          "restored_nonvol": {
+            "r13": "0x66778899aabbccdd",
+            "rbx": "0xaaaa1111"
+          }
+        },
+        {
+          "action": "EHANDLER_FOUND",
+          "begin_rva": "0x14c0",
+          "end_rva": "0x14f4",
+          "unwind_rva": "0x7058",
+          "flags": "0x1",
+          "eh_va": "0x200001517",
+          "establisher_frame": "0x70000fffa0",
+          "live_regs_in_frame": {
+            "rbx": "0xaaaa1111",
+            "rbp": "0xbbbb2222",
+            "r12": "0xcccc3333"
+          }
+        }
+      ],
+      "handler": {
+        "handler_va": "0x200001517",
+        "handler_data_va": "0x200007068",
+        "disposition": "ExceptionContinueExecution (0)",
+        "handler_steps": 30,
+        "resumed_rip": "0x2000014e4",
+        "resumed_rva": "0x14e4",
+        "recovery_rax": "0xec000005"
+      }
+    },
+    "fault_div_by_zero": {
+      "status": "RECOVERED_BY_SEH",
+      "entry_va": "0x2000014c0",
+      "exit_va": "0x7fff00010000",
+      "result_u32": 836567188,
+      "result_hex": "0x31dd0094",
+      "x64_steps": 68,
+      "callee_saved_ok": true,
+      "exception": {
+        "code": "0xc0000094",
+        "kind": "EXCEPTION_INT_DIVIDE_BY_ZERO",
+        "fault_rip": "0x200001483",
+        "fault_rva": "0x1483",
+        "detail": "div by zero at 0x200001483"
+      },
+      "unwind_frames": [
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1450",
+          "end_rva": "0x148e",
+          "unwind_rva": "0x7040",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x200001483",
+          "caller_rip": "0x2000014a7",
+          "caller_rsp": "0x70000fff60",
+          "restored_nonvol": {
+            "r12": "0xcccc3333",
+            "rbp": "0xbbbb2222",
+            "rbx": "0x1111aaaa"
+          }
+        },
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1490",
+          "end_rva": "0x14b2",
+          "unwind_rva": "0x704c",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x2000014a7",
+          "caller_rip": "0x2000014dd",
+          "caller_rsp": "0x70000fffa0",
+          "restored_nonvol": {
+            "r13": "0x66778899aabbccdd",
+            "rbx": "0xaaaa1111"
+          }
+        },
+        {
+          "action": "EHANDLER_FOUND",
+          "begin_rva": "0x14c0",
+          "end_rva": "0x14f4",
+          "unwind_rva": "0x7058",
+          "flags": "0x1",
+          "eh_va": "0x200001517",
+          "establisher_frame": "0x70000fffa0",
+          "live_regs_in_frame": {
+            "rbx": "0xaaaa1111",
+            "rbp": "0xbbbb2222",
+            "r12": "0xcccc3333"
+          }
+        }
+      ],
+      "handler": {
+        "handler_va": "0x200001517",
+        "handler_data_va": "0x200007068",
+        "disposition": "ExceptionContinueExecution (0)",
+        "handler_steps": 32,
+        "resumed_rip": "0x2000014e4",
+        "resumed_rva": "0x14e4",
+        "recovery_rax": "0xec000094"
+      }
+    },
+    "unhandled_negative": {
+      "status": "UNHANDLED_EXCEPTION",
+      "entry_va": "0x200001500",
+      "exit_va": "0x200001479",
+      "result_u32": 0,
+      "result_hex": "0x00000000",
+      "x64_steps": 15,
+      "callee_saved_ok": false,
+      "exception": {
+        "code": "0xc0000005",
+        "kind": "EXCEPTION_ACCESS_VIOLATION",
+        "fault_rip": "0x200001479",
+        "fault_rva": "0x1479",
+        "detail": "Unmapped READ at 0x0 (4 B)"
+      },
+      "unwind_frames": [
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1450",
+          "end_rva": "0x148e",
+          "unwind_rva": "0x7040",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x200001479",
+          "caller_rip": "0x200001511",
+          "caller_rsp": "0x70000fffb0",
+          "restored_nonvol": {
+            "r12": "0x5566778899aabbcc",
+            "rbp": "0x2233445566778899",
+            "rbx": "0x1122334455667788"
+          }
+        },
+        {
+          "action": "UNWOUND_SKIP",
+          "begin_rva": "0x1500",
+          "end_rva": "0x1517",
+          "unwind_rva": "0x7070",
+          "flags": "0x0",
+          "fault_or_call_rip": "0x200001511",
+          "caller_rip": "0x7fff00010000",
+          "caller_rsp": "0x70000fffe0",
+          "restored_nonvol": {
+            "rbx": "0x1122334455667788"
+          }
+        }
+      ],
+      "handler": null
+    }
+  }
+}

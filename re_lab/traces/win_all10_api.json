@@ -1,0 +1,1918 @@
+{
+  "schema": "re_lab.win_all10_emu_profiles.v1",
+  "dll": "vmp_c_demo_sdk.dll",
+  "loaded_base": "0x200000000",
+  "profiles": {
+    "default": {
+      "schema": "re_lab.win_all10_emu.v1",
+      "dll": "vmp_c_demo_sdk.dll",
+      "profile": "default",
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "exports_executed": 10,
+      "total_steps": 6710,
+      "all_callee_saved_ok": true,
+      "api_call_count": 36,
+      "functions": {
+        "fn01_fetch_and_store_hwid": {
+          "steps": 462,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "cached_hwid_raw": "00112233-4455-6677-8899-aabbccddeeff",
+          "cached_hwid_hash": "0x0c83ca885557f750"
+        },
+        "fn02_hash_hwid_param": {
+          "steps": 537,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "hash": "0x8a306d8d98220b83"
+        },
+        "fn03_fetch_disk_into_struct": {
+          "steps": 58,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "total_bytes": 549755813888,
+          "free_bytes": 274877906944,
+          "fs_id": "0xaabbccdd",
+          "raw_block_sectors": 1073741824,
+          "derived_tag": "0x53240825d1efe78d"
+        },
+        "fn04_mix_disk_params": {
+          "steps": 42,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "mix": "0x08b9caf5"
+        },
+        "fn05_derive_hwid_key_inplace": {
+          "steps": 489,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "seed_ascii": "RELAB-DEMO-KEY16",
+          "derived_hex": "41af9e579bd6e098e537d309a37014e8"
+        },
+        "fn06_fetch_system_score": {
+          "steps": 560,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "score": 95.26391252091352
+        },
+        "fn07_fold_hwid_and_disk": {
+          "steps": 3282,
+          "callee_saved_ok": true,
+          "marker_events": [
+            "BEGIN:fn07_fold_hwid_and_disk",
+            "END"
+          ],
+          "ret": 0,
+          "out_crc": "0x13b47200",
+          "out_folded": "0xc4a8debeee8a954a"
+        },
+        "fn08_fetch_and_scramble_hostinfo": {
+          "steps": 380,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "scrambled_host": "1E1DA897C470BC3BA1B223FE284B16B1"
+        },
+        "fn09_fetch_cpu_ram_fingerprint": {
+          "steps": 529,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "salt": "0x13579bdf",
+          "fingerprint": "0x13e21285874603ed"
+        },
+        "fn10_update_session_state": {
+          "steps": 371,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "extra_rounds": 4,
+          "popcount_ret": 31,
+          "session_token": "0x5f24ef1a3b190a0b",
+          "checksum": "0x0c4ccde8",
+          "flags": "0x07"
+        }
+      },
+      "api_calls": [
+        {
+          "seq": 1,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Cryptography'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000fff58"
+          },
+          "outputs": {
+            "hKeyOut": "0x1000"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 2,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1000",
+            "valueName": "'MachineGuid'",
+            "lpData": "0x200009080",
+            "cbIn": 127
+          },
+          "outputs": {
+            "data": "'00112233-4455-6677-8899-aabbccddeeff'",
+            "cbOut": 37
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 3,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1000"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 4,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'00112233-4455-6677-8899-aabbccddeeff'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 5,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'00112233-4455-6677-8899-aabbccddeeff'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 6,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001a7a",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000fffa8",
+            "lpTotal": "0x70000fffb0",
+            "lpTotalFree": "0x70000fffb8"
+          },
+          "outputs": {
+            "total_bytes": 549755813888,
+            "free_avail": 274877906944
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 7,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001ad7",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000fffa4"
+          },
+          "outputs": {
+            "serial": "0xaabbccdd"
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 8,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffef0"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 8,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 9,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffeb0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 17179869184
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 10,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffea8",
+            "lpTotal": "0x70000ffea0",
+            "lpTotalFree": "0x70000ffe98"
+          },
+          "outputs": {
+            "total_bytes": 549755813888,
+            "free_avail": 274877906944
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 11,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1001"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 12,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1001",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe50",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'26100'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 13,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1001"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 14,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'26100'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 15,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1002"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 16,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1002",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd50",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'Virtual x86_64 Lab CPU'",
+            "cbOut": 23
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 17,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1002"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 18,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'Virtual x86_64 Lab CPU'"
+          },
+          "outputs": {
+            "len": 22
+          },
+          "ret": "0x16"
+        },
+        {
+          "seq": 19,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000033d0",
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbol": "log2",
+          "args": {
+            "xmm0_x": "9"
+          },
+          "outputs": {
+            "xmm0_log2": "3.16992500144"
+          },
+          "ret": "xmm0=3.16992500144"
+        },
+        {
+          "seq": 20,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001e40",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectBeginVirtualization",
+          "args": {
+            "marker": "'fn07_fold_hwid_and_disk'"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 21,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001f10",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectEnd",
+          "args": {},
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 22,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200001fe8",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000fff80",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'DEMO-WIN64'",
+            "len": 10
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 23,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200002007",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetNativeSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffd50"
+          },
+          "outputs": {
+            "wProcessorArchitecture": "9 (AMD64)"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 24,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003370",
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbol": "__stdio_common_vsprintf",
+          "args": {
+            "options": "0x26",
+            "buf": "0x70000ffd80",
+            "cap": 320,
+            "fmt": "'%s|%s|%s'"
+          },
+          "outputs": {
+            "rendered": "'DEMO-WIN64|Windows|x86_64'"
+          },
+          "ret": "0x19"
+        },
+        {
+          "seq": 25,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'DEMO-WIN64|Windows|x86_64'"
+          },
+          "outputs": {
+            "len": 25
+          },
+          "ret": "0x19"
+        },
+        {
+          "seq": 26,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000fff00"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 8,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 27,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffec0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 17179869184
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 28,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffeb8",
+            "lpTotal": "0x70000ffeb0",
+            "lpTotalFree": "0x70000ffea8"
+          },
+          "outputs": {
+            "total_bytes": 549755813888,
+            "free_avail": 274877906944
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 29,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1003"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 30,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1003",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe60",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'26100'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 31,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1003"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 32,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'26100'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 33,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1004"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 34,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1004",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd60",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'Virtual x86_64 Lab CPU'",
+            "cbOut": 23
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 35,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1004"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 36,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'Virtual x86_64 Lab CPU'"
+          },
+          "outputs": {
+            "len": 22
+          },
+          "ret": "0x16"
+        }
+      ]
+    },
+    "minimal-vm": {
+      "schema": "re_lab.win_all10_emu.v1",
+      "dll": "vmp_c_demo_sdk.dll",
+      "profile": "minimal-vm",
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "exports_executed": 10,
+      "total_steps": 6653,
+      "all_callee_saved_ok": true,
+      "api_call_count": 36,
+      "functions": {
+        "fn01_fetch_and_store_hwid": {
+          "steps": 462,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "cached_hwid_raw": "aaaaaaaa-bbbb-cccc-dddd-000000000001",
+          "cached_hwid_hash": "0xa4d0391d306a3bc7"
+        },
+        "fn02_hash_hwid_param": {
+          "steps": 537,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "hash": "0x601d11529457269b"
+        },
+        "fn03_fetch_disk_into_struct": {
+          "steps": 58,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "total_bytes": 68719476736,
+          "free_bytes": 8589934592,
+          "fs_id": "0x11223344",
+          "raw_block_sectors": 134217728,
+          "derived_tag": "0x6a648aee2ac5e874"
+        },
+        "fn04_mix_disk_params": {
+          "steps": 42,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "mix": "0x8d837c47"
+        },
+        "fn05_derive_hwid_key_inplace": {
+          "steps": 489,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "seed_ascii": "RELAB-DEMO-KEY16",
+          "derived_hex": "2d97710f7895436935efad50a83ade46"
+        },
+        "fn06_fetch_system_score": {
+          "steps": 532,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "score": 44.50695626045676
+        },
+        "fn07_fold_hwid_and_disk": {
+          "steps": 3282,
+          "callee_saved_ok": true,
+          "marker_events": [
+            "BEGIN:fn07_fold_hwid_and_disk",
+            "END"
+          ],
+          "ret": 0,
+          "out_crc": "0x5ff27ef4",
+          "out_folded": "0xb734c220b5bed54e"
+        },
+        "fn08_fetch_and_scramble_hostinfo": {
+          "steps": 380,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "scrambled_host": "8EDD98B173D1FADCD136911D58EBA630"
+        },
+        "fn09_fetch_cpu_ram_fingerprint": {
+          "steps": 501,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "salt": "0x13579bdf",
+          "fingerprint": "0x073a93f82c007063"
+        },
+        "fn10_update_session_state": {
+          "steps": 370,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "extra_rounds": 4,
+          "popcount_ret": 31,
+          "session_token": "0x06d0c44e3ba4bbba",
+          "checksum": "0x55722063",
+          "flags": "0x03"
+        }
+      },
+      "api_calls": [
+        {
+          "seq": 1,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Cryptography'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000fff58"
+          },
+          "outputs": {
+            "hKeyOut": "0x1000"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 2,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1000",
+            "valueName": "'MachineGuid'",
+            "lpData": "0x200009080",
+            "cbIn": 127
+          },
+          "outputs": {
+            "data": "'aaaaaaaa-bbbb-cccc-dddd-000000000001'",
+            "cbOut": 37
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 3,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1000"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 4,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'aaaaaaaa-bbbb-cccc-dddd-000000000001'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 5,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'aaaaaaaa-bbbb-cccc-dddd-000000000001'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 6,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001a7a",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000fffa8",
+            "lpTotal": "0x70000fffb0",
+            "lpTotalFree": "0x70000fffb8"
+          },
+          "outputs": {
+            "total_bytes": 68719476736,
+            "free_avail": 8589934592
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 7,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001ad7",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000fffa4"
+          },
+          "outputs": {
+            "serial": "0x11223344"
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 8,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffef0"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 2,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 9,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffeb0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 4294967296
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 10,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffea8",
+            "lpTotal": "0x70000ffea0",
+            "lpTotalFree": "0x70000ffe98"
+          },
+          "outputs": {
+            "total_bytes": 68719476736,
+            "free_avail": 8589934592
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 11,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1001"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 12,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1001",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe50",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'19045'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 13,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1001"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 14,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'19045'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 15,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1002"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 16,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1002",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd50",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'TinyVM 2-Core vCPU'",
+            "cbOut": 19
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 17,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1002"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 18,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'TinyVM 2-Core vCPU'"
+          },
+          "outputs": {
+            "len": 18
+          },
+          "ret": "0x12"
+        },
+        {
+          "seq": 19,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000033d0",
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbol": "log2",
+          "args": {
+            "xmm0_x": "3"
+          },
+          "outputs": {
+            "xmm0_log2": "1.58496250072"
+          },
+          "ret": "xmm0=1.58496250072"
+        },
+        {
+          "seq": 20,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001e40",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectBeginVirtualization",
+          "args": {
+            "marker": "'fn07_fold_hwid_and_disk'"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 21,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001f10",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectEnd",
+          "args": {},
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 22,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200001fe8",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000fff80",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'MIN-VM-01'",
+            "len": 9
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 23,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200002007",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetNativeSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffd50"
+          },
+          "outputs": {
+            "wProcessorArchitecture": "9 (AMD64)"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 24,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003370",
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbol": "__stdio_common_vsprintf",
+          "args": {
+            "options": "0x26",
+            "buf": "0x70000ffd80",
+            "cap": 320,
+            "fmt": "'%s|%s|%s'"
+          },
+          "outputs": {
+            "rendered": "'MIN-VM-01|Windows|x86_64'"
+          },
+          "ret": "0x18"
+        },
+        {
+          "seq": 25,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'MIN-VM-01|Windows|x86_64'"
+          },
+          "outputs": {
+            "len": 24
+          },
+          "ret": "0x18"
+        },
+        {
+          "seq": 26,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000fff00"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 2,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 27,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffec0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 4294967296
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 28,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffeb8",
+            "lpTotal": "0x70000ffeb0",
+            "lpTotalFree": "0x70000ffea8"
+          },
+          "outputs": {
+            "total_bytes": 68719476736,
+            "free_avail": 8589934592
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 29,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1003"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 30,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1003",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe60",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'19045'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 31,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1003"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 32,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'19045'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 33,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1004"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 34,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1004",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd60",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'TinyVM 2-Core vCPU'",
+            "cbOut": 19
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 35,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1004"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 36,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'TinyVM 2-Core vCPU'"
+          },
+          "outputs": {
+            "len": 18
+          },
+          "ret": "0x12"
+        }
+      ]
+    },
+    "high-spec": {
+      "schema": "re_lab.win_all10_emu.v1",
+      "dll": "vmp_c_demo_sdk.dll",
+      "profile": "high-spec",
+      "loaded_base": "0x200000000",
+      "relocs_applied": 24,
+      "null_page_mapped": false,
+      "exports_executed": 10,
+      "total_steps": 6794,
+      "all_callee_saved_ok": true,
+      "api_call_count": 36,
+      "functions": {
+        "fn01_fetch_and_store_hwid": {
+          "steps": 462,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "cached_hwid_raw": "99999999-8888-7777-6666-555555555555",
+          "cached_hwid_hash": "0x41318f40273cb7c2"
+        },
+        "fn02_hash_hwid_param": {
+          "steps": 537,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "hash": "0x1a2cb8e9d874c409"
+        },
+        "fn03_fetch_disk_into_struct": {
+          "steps": 58,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "total_bytes": 4398046511104,
+          "free_bytes": 3298534883328,
+          "fs_id": "0xfeedface",
+          "raw_block_sectors": 8589934592,
+          "derived_tag": "0x992b07496d8001ac"
+        },
+        "fn04_mix_disk_params": {
+          "steps": 42,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "mix": "0x1eb6b7b6"
+        },
+        "fn05_derive_hwid_key_inplace": {
+          "steps": 489,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "seed_ascii": "RELAB-DEMO-KEY16",
+          "derived_hex": "a6b74f3d7e6ce36e97160045c29a8443"
+        },
+        "fn06_fetch_system_score": {
+          "steps": 602,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "score": 195.97983292135734
+        },
+        "fn07_fold_hwid_and_disk": {
+          "steps": 3282,
+          "callee_saved_ok": true,
+          "marker_events": [
+            "BEGIN:fn07_fold_hwid_and_disk",
+            "END"
+          ],
+          "ret": 0,
+          "out_crc": "0xae76acc6",
+          "out_folded": "0x714a8fe0d97f5f78"
+        },
+        "fn08_fetch_and_scramble_hostinfo": {
+          "steps": 380,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "scrambled_host": "DEDDAE1623D74B9C0584726DF85B2770"
+        },
+        "fn09_fetch_cpu_ram_fingerprint": {
+          "steps": 571,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "salt": "0x13579bdf",
+          "fingerprint": "0x85ced88b6cb87218"
+        },
+        "fn10_update_session_state": {
+          "steps": 371,
+          "callee_saved_ok": true,
+          "marker_events": [],
+          "extra_rounds": 4,
+          "popcount_ret": 31,
+          "session_token": "0xacba5989065d870f",
+          "checksum": "0xa29d3322",
+          "flags": "0x07"
+        }
+      },
+      "api_calls": [
+        {
+          "seq": 1,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Cryptography'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000fff58"
+          },
+          "outputs": {
+            "hKeyOut": "0x1000"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 2,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1000",
+            "valueName": "'MachineGuid'",
+            "lpData": "0x200009080",
+            "cbIn": 127
+          },
+          "outputs": {
+            "data": "'99999999-8888-7777-6666-555555555555'",
+            "cbOut": 37
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 3,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1000"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 4,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'99999999-8888-7777-6666-555555555555'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 5,
+          "caller_fn": "fn01_fetch_and_store_hwid",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'99999999-8888-7777-6666-555555555555'"
+          },
+          "outputs": {
+            "len": 36
+          },
+          "ret": "0x24"
+        },
+        {
+          "seq": 6,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001a7a",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000fffa8",
+            "lpTotal": "0x70000fffb0",
+            "lpTotalFree": "0x70000fffb8"
+          },
+          "outputs": {
+            "total_bytes": 4398046511104,
+            "free_avail": 3298534883328
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 7,
+          "caller_fn": "fn03_fetch_disk_into_struct",
+          "call_va": "0x200001ad7",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetVolumeInformationA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpSerial": "0x70000fffa4"
+          },
+          "outputs": {
+            "serial": "0xfeedface"
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 8,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffef0"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 32,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 9,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffeb0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 137438953472
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 10,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffea8",
+            "lpTotal": "0x70000ffea0",
+            "lpTotalFree": "0x70000ffe98"
+          },
+          "outputs": {
+            "total_bytes": 4398046511104,
+            "free_avail": 3298534883328
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 11,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1001"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 12,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1001",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe50",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'26200'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 13,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1001"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 14,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'26200'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 15,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffce8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1002"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 16,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1002",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd50",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'Workstation 32-Core Xeon Lab'",
+            "cbOut": 29
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 17,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1002"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 18,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'Workstation 32-Core Xeon Lab'"
+          },
+          "outputs": {
+            "len": 28
+          },
+          "ret": "0x1c"
+        },
+        {
+          "seq": 19,
+          "caller_fn": "fn06_fetch_system_score",
+          "call_va": "0x2000033d0",
+          "dll": "api-ms-win-crt-math-l1-1-0.dll",
+          "symbol": "log2",
+          "args": {
+            "xmm0_x": "33"
+          },
+          "outputs": {
+            "xmm0_log2": "5.04439411936"
+          },
+          "ret": "xmm0=5.04439411936"
+        },
+        {
+          "seq": 20,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001e40",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectBeginVirtualization",
+          "args": {
+            "marker": "'fn07_fold_hwid_and_disk'"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 21,
+          "caller_fn": "fn07_fold_hwid_and_disk",
+          "call_va": "0x200001f10",
+          "dll": "VMProtectSDK64.dll",
+          "symbol": "VMProtectEnd",
+          "args": {},
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 22,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200001fe8",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetComputerNameA",
+          "args": {
+            "lpBuffer": "0x70000fff80",
+            "nSizeIn": 63
+          },
+          "outputs": {
+            "name": "'HI-WS-64'",
+            "len": 8
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 23,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200002007",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetNativeSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000ffd50"
+          },
+          "outputs": {
+            "wProcessorArchitecture": "9 (AMD64)"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 24,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003370",
+          "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+          "symbol": "__stdio_common_vsprintf",
+          "args": {
+            "options": "0x26",
+            "buf": "0x70000ffd80",
+            "cap": 320,
+            "fmt": "'%s|%s|%s'"
+          },
+          "outputs": {
+            "rendered": "'HI-WS-64|Windows|x86_64'"
+          },
+          "ret": "0x17"
+        },
+        {
+          "seq": 25,
+          "caller_fn": "fn08_fetch_and_scramble_hostinfo",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'HI-WS-64|Windows|x86_64'"
+          },
+          "outputs": {
+            "len": 23
+          },
+          "ret": "0x17"
+        },
+        {
+          "seq": 26,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000015db",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetSystemInfo",
+          "args": {
+            "lpSystemInfo": "0x70000fff00"
+          },
+          "outputs": {
+            "dwNumberOfProcessors": 32,
+            "dwPageSize": 4096
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 27,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000163d",
+          "dll": "KERNEL32.dll",
+          "symbol": "GlobalMemoryStatusEx",
+          "args": {
+            "lpBuffer": "0x70000ffec0",
+            "dwLength": 64
+          },
+          "outputs": {
+            "ullTotalPhys": 137438953472
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 28,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200001671",
+          "dll": "KERNEL32.dll",
+          "symbol": "GetDiskFreeSpaceExA",
+          "args": {
+            "root": "'C:\\\\'",
+            "lpAvail": "0x70000ffeb8",
+            "lpTotal": "0x70000ffeb0",
+            "lpTotalFree": "0x70000ffea8"
+          },
+          "outputs": {
+            "total_bytes": 4398046511104,
+            "free_avail": 3298534883328
+          },
+          "ret": "0x1"
+        },
+        {
+          "seq": 29,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'SOFTWARE\\\\Microsoft\\\\Windows NT\\\\CurrentVersion'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1003"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 30,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1003",
+            "valueName": "'CurrentBuild'",
+            "lpData": "0x70000ffe60",
+            "cbIn": 63
+          },
+          "outputs": {
+            "data": "'26200'",
+            "cbOut": 6
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 31,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1003"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 32,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'26200'"
+          },
+          "outputs": {
+            "len": 5
+          },
+          "ret": "0x5"
+        },
+        {
+          "seq": 33,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014b1",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegOpenKeyExA",
+          "args": {
+            "hKey": "0xffffffff80000002 (HKLM)",
+            "subkey": "'HARDWARE\\\\DESCRIPTION\\\\System\\\\CentralProcessor\\\\0'",
+            "samDesired": "0x20019",
+            "phkResult": "0x70000ffcf8"
+          },
+          "outputs": {
+            "hKeyOut": "0x1004"
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 34,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x2000014fe",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegQueryValueExA",
+          "args": {
+            "hKey": "0x1004",
+            "valueName": "'ProcessorNameString'",
+            "lpData": "0x70000ffd60",
+            "cbIn": 255
+          },
+          "outputs": {
+            "data": "'Workstation 32-Core Xeon Lab'",
+            "cbOut": 29
+          },
+          "ret": "0x0"
+        },
+        {
+          "seq": 35,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x20000150a",
+          "dll": "ADVAPI32.dll",
+          "symbol": "RegCloseKey",
+          "args": {
+            "hKey": "0x1004"
+          },
+          "outputs": {},
+          "ret": "0x0"
+        },
+        {
+          "seq": 36,
+          "caller_fn": "fn09_fetch_cpu_ram_fingerprint",
+          "call_va": "0x200003350",
+          "dll": "api-ms-win-crt-string-l1-1-0.dll",
+          "symbol": "strlen",
+          "args": {
+            "str": "'Workstation 32-Core Xeon Lab'"
+          },
+          "outputs": {
+            "len": 28
+          },
+          "ret": "0x1c"
+        }
+      ]
+    }
+  }
+}

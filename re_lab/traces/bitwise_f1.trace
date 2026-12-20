@@ -1,0 +1,92 @@
+# re_lab toy_stack_vm trace (hackyboiz r:/i:-style + vbraddr)
+# META_JSON: {"schema":"re_lab.toy_vm_trace.v1","function":"vm_bitwise_func","args":[4042304085,267408810,1],"args_hex":["0xf0f0aa55","0x0ff055aa","0x00000001"],"expected":4293984255,"expected_hex":"0xfff0ffff","ret_value":4293984255,"ret_value_hex":"0xfff0ffff","match":true,"bytecode_len":175,"t_prime_vm_ops":45,"t_semantic_min_ops":3,"amplification":15.00,"branch_events":5,"vbraddr":"0x0061","vbraddrs":[{"step":14,"vip":"0x0020","op":"OP_CMP","vbraddr":"0x0061","fallthrough":"0x0021","taken":0,"zf":0},{"step":15,"vip":"0x0021","op":"OP_JZ","vbraddr":"0x0061","fallthrough":"0x0026","taken":0,"zf":0},{"step":18,"vip":"0x002d","op":"OP_CMP","vbraddr":"0x0088","fallthrough":"0x002e","taken":0,"zf":1},{"step":19,"vip":"0x002e","op":"OP_JZ","vbraddr":"0x0088","fallthrough":"0x0033","taken":1,"zf":1},{"step":40,"vip":"0x00a5","op":"OP_JMP","vbraddr":"0x00aa","fallthrough":"0x00aa","taken":1,"zf":1}],"bytecode_hex":"0200040002010401020204020300030110017856341212040703020100000000202161000000030201010000002021880000000722390000000300030114030015030115141511040303000301100137130000170406010df0ad0b0622aa0000000300150301140300151104030300150301151415010300000017040601443322110622aa000000030003011513030110030003001513100403030015030115131504060722aa0000000303050623"}
+r: step=0;vip=0x0000;sp=0;tos=0x00000000;zf=0;r0=0x00000000;r1=0x00000000;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0000;op=OP_LOAD_ARG;code=0x02;bytes=02 00;imm=0x00000000;val=0xf0f0aa55;sp_after=1;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x0002
+r: step=1;vip=0x0002;sp=1;tos=0xf0f0aa55;zf=0;r0=0x00000000;r1=0x00000000;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0002;op=OP_STORE_REG;code=0x04;bytes=04 00;imm=0x00000000;val=0xf0f0aa55;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x0004
+r: step=2;vip=0x0004;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x00000000;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0004;op=OP_LOAD_ARG;code=0x02;bytes=02 01;imm=0x00000001;val=0x0ff055aa;sp_after=1;tos_after=0x0ff055aa;is_branch=0;next_vip=0x0006
+r: step=3;vip=0x0006;sp=1;tos=0x0ff055aa;zf=0;r0=0xf0f0aa55;r1=0x00000000;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0006;op=OP_STORE_REG;code=0x04;bytes=04 01;imm=0x00000001;val=0x0ff055aa;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x0008
+r: step=4;vip=0x0008;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0008;op=OP_LOAD_ARG;code=0x02;bytes=02 02;imm=0x00000002;val=0x00000001;sp_after=1;tos_after=0x00000001;is_branch=0;next_vip=0x000a
+r: step=5;vip=0x000a;sp=1;tos=0x00000001;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000000;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x000a;op=OP_STORE_REG;code=0x04;bytes=04 02;imm=0x00000002;val=0x00000001;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x000c
+r: step=6;vip=0x000c;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x000c;op=OP_LOAD_REG;code=0x03;bytes=03 00;imm=0x00000000;val=0xf0f0aa55;sp_after=1;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x000e
+r: step=7;vip=0x000e;sp=1;tos=0xf0f0aa55;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x000e;op=OP_LOAD_REG;code=0x03;bytes=03 01;imm=0x00000001;val=0x0ff055aa;sp_after=2;tos_after=0x0ff055aa;is_branch=0;next_vip=0x0010
+r: step=8;vip=0x0010;sp=2;tos=0x0ff055aa;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0010;op=OP_ADD;code=0x10;bytes=10;lhs=0xf0f0aa55;rhs=0x0ff055aa;res=0x00e0ffff;sp_after=1;tos_after=0x00e0ffff;is_branch=0;next_vip=0x0011
+r: step=9;vip=0x0011;sp=1;tos=0x00e0ffff;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0011;op=OP_PUSH;code=0x01;bytes=01 78 56 34 12;imm=0x12345678;val=0x12345678;sp_after=2;tos_after=0x12345678;is_branch=0;next_vip=0x0016
+r: step=10;vip=0x0016;sp=2;tos=0x12345678;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0016;op=OP_XOR;code=0x12;bytes=12;lhs=0x00e0ffff;rhs=0x12345678;res=0x12d4a987;sp_after=1;tos_after=0x12d4a987;is_branch=0;next_vip=0x0017
+r: step=11;vip=0x0017;sp=1;tos=0x12d4a987;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x00000000
+i: vip=0x0017;op=OP_STORE_REG;code=0x04;bytes=04 07;imm=0x00000007;val=0x12d4a987;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x0019
+r: step=12;vip=0x0019;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0019;op=OP_LOAD_REG;code=0x03;bytes=03 02;imm=0x00000002;val=0x00000001;sp_after=1;tos_after=0x00000001;is_branch=0;next_vip=0x001b
+r: step=13;vip=0x001b;sp=1;tos=0x00000001;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x001b;op=OP_PUSH;code=0x01;bytes=01 00 00 00 00;imm=0x00000000;val=0x00000000;sp_after=2;tos_after=0x00000000;is_branch=0;next_vip=0x0020
+r: step=14;vip=0x0020;sp=2;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0020;op=OP_CMP;code=0x20;bytes=20;lhs=0x00000001;rhs=0x00000000;zf_after=0;vbraddr=0x0061;fallthrough=0x0021;sp_after=0;tos_after=0x00000000;is_branch=1;next_vip=0x0021
+r: step=15;vip=0x0021;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0021;op=OP_JZ;code=0x21;bytes=21 61 00 00 00;imm=0x00000061;vbraddr=0x0061;fallthrough=0x0026;taken=0;sp_after=0;tos_after=0x00000000;is_branch=1;next_vip=0x0026
+r: step=16;vip=0x0026;sp=0;tos=0x00000000;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0026;op=OP_LOAD_REG;code=0x03;bytes=03 02;imm=0x00000002;val=0x00000001;sp_after=1;tos_after=0x00000001;is_branch=0;next_vip=0x0028
+r: step=17;vip=0x0028;sp=1;tos=0x00000001;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0028;op=OP_PUSH;code=0x01;bytes=01 01 00 00 00;imm=0x00000001;val=0x00000001;sp_after=2;tos_after=0x00000001;is_branch=0;next_vip=0x002d
+r: step=18;vip=0x002d;sp=2;tos=0x00000001;zf=0;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x002d;op=OP_CMP;code=0x20;bytes=20;lhs=0x00000001;rhs=0x00000001;zf_after=1;vbraddr=0x0088;fallthrough=0x002e;sp_after=0;tos_after=0x00000000;is_branch=1;next_vip=0x002e
+r: step=19;vip=0x002e;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x002e;op=OP_JZ;code=0x21;bytes=21 88 00 00 00;imm=0x00000088;vbraddr=0x0088;fallthrough=0x0033;taken=1;sp_after=0;tos_after=0x00000000;is_branch=1;next_vip=0x0088
+r: step=20;vip=0x0088;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0088;op=OP_LOAD_REG;code=0x03;bytes=03 00;imm=0x00000000;val=0xf0f0aa55;sp_after=1;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x008a
+r: step=21;vip=0x008a;sp=1;tos=0xf0f0aa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x008a;op=OP_LOAD_REG;code=0x03;bytes=03 01;imm=0x00000001;val=0x0ff055aa;sp_after=2;tos_after=0x0ff055aa;is_branch=0;next_vip=0x008c
+r: step=22;vip=0x008c;sp=2;tos=0x0ff055aa;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x008c;op=OP_NOT;code=0x15;bytes=15;val=0x0ff055aa;res=0xf00faa55;sp_after=2;tos_after=0xf00faa55;is_branch=0;next_vip=0x008d
+r: step=23;vip=0x008d;sp=2;tos=0xf00faa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x008d;op=OP_AND;code=0x13;bytes=13;lhs=0xf0f0aa55;rhs=0xf00faa55;res=0xf000aa55;sp_after=1;tos_after=0xf000aa55;is_branch=0;next_vip=0x008e
+r: step=24;vip=0x008e;sp=1;tos=0xf000aa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x008e;op=OP_LOAD_REG;code=0x03;bytes=03 01;imm=0x00000001;val=0x0ff055aa;sp_after=2;tos_after=0x0ff055aa;is_branch=0;next_vip=0x0090
+r: step=25;vip=0x0090;sp=2;tos=0x0ff055aa;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0090;op=OP_ADD;code=0x10;bytes=10;lhs=0xf000aa55;rhs=0x0ff055aa;res=0xfff0ffff;sp_after=1;tos_after=0xfff0ffff;is_branch=0;next_vip=0x0091
+r: step=26;vip=0x0091;sp=1;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0091;op=OP_LOAD_REG;code=0x03;bytes=03 00;imm=0x00000000;val=0xf0f0aa55;sp_after=2;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x0093
+r: step=27;vip=0x0093;sp=2;tos=0xf0f0aa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0093;op=OP_LOAD_REG;code=0x03;bytes=03 00;imm=0x00000000;val=0xf0f0aa55;sp_after=3;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x0095
+r: step=28;vip=0x0095;sp=3;tos=0xf0f0aa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0095;op=OP_NOT;code=0x15;bytes=15;val=0xf0f0aa55;res=0x0f0f55aa;sp_after=3;tos_after=0x0f0f55aa;is_branch=0;next_vip=0x0096
+r: step=29;vip=0x0096;sp=3;tos=0x0f0f55aa;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0096;op=OP_AND;code=0x13;bytes=13;lhs=0xf0f0aa55;rhs=0x0f0f55aa;res=0x00000000;sp_after=2;tos_after=0x00000000;is_branch=0;next_vip=0x0097
+r: step=30;vip=0x0097;sp=2;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0097;op=OP_ADD;code=0x10;bytes=10;lhs=0xfff0ffff;rhs=0x00000000;res=0xfff0ffff;sp_after=1;tos_after=0xfff0ffff;is_branch=0;next_vip=0x0098
+r: step=31;vip=0x0098;sp=1;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0x00000000;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x0098;op=OP_STORE_REG;code=0x04;bytes=04 03;imm=0x00000003;val=0xfff0ffff;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x009a
+r: step=32;vip=0x009a;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x009a;op=OP_LOAD_REG;code=0x03;bytes=03 00;imm=0x00000000;val=0xf0f0aa55;sp_after=1;tos_after=0xf0f0aa55;is_branch=0;next_vip=0x009c
+r: step=33;vip=0x009c;sp=1;tos=0xf0f0aa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x009c;op=OP_NOT;code=0x15;bytes=15;val=0xf0f0aa55;res=0x0f0f55aa;sp_after=1;tos_after=0x0f0f55aa;is_branch=0;next_vip=0x009d
+r: step=34;vip=0x009d;sp=1;tos=0x0f0f55aa;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x009d;op=OP_LOAD_REG;code=0x03;bytes=03 01;imm=0x00000001;val=0x0ff055aa;sp_after=2;tos_after=0x0ff055aa;is_branch=0;next_vip=0x009f
+r: step=35;vip=0x009f;sp=2;tos=0x0ff055aa;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x009f;op=OP_NOT;code=0x15;bytes=15;val=0x0ff055aa;res=0xf00faa55;sp_after=2;tos_after=0xf00faa55;is_branch=0;next_vip=0x00a0
+r: step=36;vip=0x00a0;sp=2;tos=0xf00faa55;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x00a0;op=OP_AND;code=0x13;bytes=13;lhs=0x0f0f55aa;rhs=0xf00faa55;res=0x000f0000;sp_after=1;tos_after=0x000f0000;is_branch=0;next_vip=0x00a1
+r: step=37;vip=0x00a1;sp=1;tos=0x000f0000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x00a1;op=OP_NOT;code=0x15;bytes=15;val=0x000f0000;res=0xfff0ffff;sp_after=1;tos_after=0xfff0ffff;is_branch=0;next_vip=0x00a2
+r: step=38;vip=0x00a2;sp=1;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0x00000000;r7=0x12d4a987
+i: vip=0x00a2;op=OP_STORE_REG;code=0x04;bytes=04 06;imm=0x00000006;val=0xfff0ffff;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x00a4
+r: step=39;vip=0x00a4;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00a4;op=OP_NOP;code=0x07;bytes=07;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x00a5
+r: step=40;vip=0x00a5;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00a5;op=OP_JMP;code=0x22;bytes=22 aa 00 00 00;imm=0x000000aa;vbraddr=0x00aa;fallthrough=0x00aa;taken=1;sp_after=0;tos_after=0x00000000;is_branch=1;next_vip=0x00aa
+r: step=41;vip=0x00aa;sp=0;tos=0x00000000;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00aa;op=OP_LOAD_REG;code=0x03;bytes=03 03;imm=0x00000003;val=0xfff0ffff;sp_after=1;tos_after=0xfff0ffff;is_branch=0;next_vip=0x00ac
+r: step=42;vip=0x00ac;sp=1;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00ac;op=OP_DUP;code=0x05;bytes=05;val=0xfff0ffff;sp_after=2;tos_after=0xfff0ffff;is_branch=0;next_vip=0x00ad
+r: step=43;vip=0x00ad;sp=2;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00ad;op=OP_POP;code=0x06;bytes=06;val=0xfff0ffff;sp_after=1;tos_after=0xfff0ffff;is_branch=0;next_vip=0x00ae
+r: step=44;vip=0x00ae;sp=1;tos=0xfff0ffff;zf=1;r0=0xf0f0aa55;r1=0x0ff055aa;r2=0x00000001;r3=0xfff0ffff;r4=0x00000000;r5=0x00000000;r6=0xfff0ffff;r7=0x12d4a987
+i: vip=0x00ae;op=OP_RET;code=0x23;bytes=23;ret=0xfff0ffff;sp_after=0;tos_after=0x00000000;is_branch=0;next_vip=0x00ae;halted=1
